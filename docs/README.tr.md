@@ -1,5 +1,7 @@
 # gemini-pro-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-muzaqil555-gemini-pro-mcp-9fbbde11/badge.svg)](https://www.tensorblock.co/mcp/servers/github-muzaqil555-gemini-pro-mcp-9fbbde11)
+
 [English](../README.md) · **Türkçe** · [Русский](README.ru.md) · [Azərbaycanca](README.az.md)
 
 **Google AI Pro aboneliğiniz Claude Code, Gemini CLI, Antigravity, Cursor, Codex, Claude Desktop ve Windsurf içinde.** Gemini 4 Argon, Deep Research, Flow videoları, Gemini Notebooks, Jules ve zaten ödediğiniz planın geri kalanı, 36'ya kadar MCP aracı olarak. Tek komutla kurulur.

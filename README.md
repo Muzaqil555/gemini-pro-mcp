@@ -14,6 +14,8 @@
 [![Mentioned in Awesome Gemini CLI](https://awesome.re/mentioned-badge.svg)](https://github.com/Piebald-AI/awesome-gemini-cli)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/muzaqil555/gemini-pro-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-muzaqil555-gemini-pro-mcp-9fbbde11/badge.svg)](https://www.tensorblock.co/mcp/servers/github-muzaqil555-gemini-pro-mcp-9fbbde11)
+
 ### Try it in your coding agent
 
 Send this in the chat of a coding agent that can run commands on your computer:
