@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_ENV_FILE = Path.home() / ".config" / "gemini-pro-mcp" / ".env"
+DEFAULT_AGY_PROFILE = Path.home() / ".config" / "gemini-pro-mcp" / "agy-profile"
 
 
 def env_file() -> Path:
@@ -106,8 +107,9 @@ def _int(name: str, default: int) -> int:
         return default
 
 
-def _flag(name: str) -> bool:
-    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+def _flag(name: str, default: bool = False) -> bool:
+    value = os.environ.get(name, "").strip().lower()
+    return value in ("1", "true", "yes", "on") if value else default
 
 
 @dataclass(frozen=True)
@@ -141,6 +143,13 @@ class Settings:
     """The user pre-approved spending: paid tools run without asking first and
     Flow's permission questions are answered automatically."""
 
+    agy_acp: bool = True
+    """Whether to try `agy acp` first, which skips the MCP servers in the user's agy
+    config: on unless GEMINI_PRO_AGY_ACP=0. See acp.py."""
+
+    agy_profile_dir: Path = DEFAULT_AGY_PROFILE
+    """The settings folder `agy acp` runs with. Its conversations are kept there."""
+
     @classmethod
     def from_env(cls) -> Settings:
         home = Path.home()
@@ -151,6 +160,7 @@ class Settings:
             agy_path=os.environ.get("AGY_PATH") or shutil.which("agy"),
             agy_model=os.environ.get("GEMINI_PRO_AGY_MODEL") or None,
             agy_timeout=_int("GEMINI_PRO_AGY_TIMEOUT", 600),
+            agy_acp=_flag("GEMINI_PRO_AGY_ACP", default=True),
             flow_enabled=_flag("GEMINI_PRO_ENABLE_BROWSER") or _flag("GEMINI_PRO_ENABLE_FLOW"),
             flow_profile_dir=Path(
                 os.environ.get(

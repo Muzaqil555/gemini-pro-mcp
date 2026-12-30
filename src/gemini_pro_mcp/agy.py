@@ -335,6 +335,22 @@ async def ask(
             f"Prompt is {len(prompt)} characters (limit {MAX_PROMPT_CHARS}), with the "
             "text of any files in `paths`. Split the work into smaller requests."
         )
+    if settings.agy_acp and not agent:  # custom agents live in the user's own agy settings
+        from . import acp
+
+        try:
+            return await acp.ask(
+                settings,
+                prompt,
+                cwd=cwd,
+                add_dirs=extra_dirs,
+                model=model or settings.agy_model,
+                conversation_id=conversation_id,
+                effort=effort,
+                edit=mode == "accept-edits",
+            )
+        except acp.AcpUnavailable as e:
+            print(f"gemini-pro-mcp: using agy's print mode ({e})", file=sys.stderr)
     args = build_args(
         settings.agy_path,
         prompt,
