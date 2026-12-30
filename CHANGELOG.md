@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `gemini_ask`, `gemini_research` and `gemini_code` start much faster if your Antigravity CLI has MCP servers configured. agy's print mode starts all of them before every request. With Antigravity CLI 1.6.6, requests now go through `agy acp` with a settings folder of their own (`~/.config/gemini-pro-mcp/agy-profile`), which has no MCP servers. On a computer with about 25 servers, a one-word answer took about 5 seconds; print mode had not answered after 65.
+- Gemini can read, and with `gemini_code` change, only files in the folders of the request. The server checks each file agy asks for. When a file is denied, Gemini is told so and still answers; it used to stop with no answer.
+- These requests no longer load your own agy rules, skills and hooks, and their conversations are not in agy's `/resume` list. A `gemini_code` call with an `agent`, an older agy, or `GEMINI_PRO_AGY_ACP=0` uses print mode as before.
+
 ## 0.1.9
 
 - `gemini_code` edits files again with Antigravity CLI 1.6.5. Its description and the plugin skill no longer say it can't, and point users of version 1.5 to `agy update`. The same goes for `gemini_ask` with files over 20 000 characters.
