@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `gemini_code` edits files again with Antigravity CLI 1.6.5. Its description, the plugin skill and the README no longer say it can't, and point users of version 1.5 to `agy update`. The same goes for `gemini_ask` with files over 20 000 characters.
+- The README explains which uses of the Antigravity CLI Google permits, and why answers are slow when agy has many MCP servers configured.
+
 ## 0.1.8
 
 - The Gemini CLI extension allows up to 15 minutes for startup and tool calls, matching the setup command. Its default five-second connection check could report a disconnected server while uvx downloaded dependencies on the first run.

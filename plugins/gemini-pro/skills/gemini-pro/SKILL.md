@@ -29,9 +29,9 @@ for a specific or stronger model.
 
 **gemini_ask / gemini_research.** Gemini runs read-only. Give it what it needs:
 - the exact files, not "the project" or a folder. The server puts the text of each
-  file up to 20 000 characters into the prompt, about 22 000 characters in all. Gemini
-  can't open folders or bigger files itself, because headless agy can't get approval to
-  read them. Split bigger reviews into several calls;
+  file up to 20 000 characters into the prompt, about 22 000 characters in all. Bigger
+  files are passed by path: Antigravity CLI 1.6.5 opens them itself, version 1.5 can't.
+  Splitting a big review into several calls is faster;
 - the question, and what a good answer contains.
 
 Treat its answer as one opinion. Check its claims against the code before you
@@ -47,11 +47,11 @@ repeat them, and say plainly where you and Gemini disagree. Keep the returned
 If the user named an Antigravity agent, call `gemini_agents` first and pass its
 name as `agent`.
 
-With Antigravity CLI 1.5, headless agy can't get approval to read or write files.
-gemini_code then returns agy's explanation ("a tool required the read_file
-permission...") and changes nothing. When that happens:
+Antigravity CLI 1.6.5 can edit files in `folder`; writes outside it are denied.
+Version 1.5 can't: gemini_code then returns agy's explanation ("a tool required the
+read_file permission...") and changes nothing. When that happens:
 - Don't retry.
-- Tell the user.
+- Tell the user to run `agy update`.
 - Make the change yourself, or offer Jules (`jules_start`) for a GitHub repository.
 
 **Jules.**
