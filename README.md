@@ -3,28 +3,22 @@
 
 **English** · [Türkçe](docs/README.tr.md) · [Русский](docs/README.ru.md) · [Azərbaycanca](docs/README.az.md)
 
-**Your Google AI Pro plan, inside Claude Code, Cursor and Codex.** Your coding agent can ask Gemini to review its work, run sourced web research, hand tasks to Jules, and make Flow videos and NotebookLM podcasts. Gemini runs on the plan you already pay for, with no API key.
+**Ask Gemini to review your code from Claude Code, Cursor, Antigravity, Gemini CLI, Codex, Claude Desktop or Windsurf.** Use your Google AI Pro subscription for a second opinion, Deep Research, Flow videos and Gemini Notebooks.
 
-[![PyPI](https://img.shields.io/pypi/v/gemini-pro-mcp)](https://pypi.org/project/gemini-pro-mcp/)
 [![CI](https://github.com/Muzaqil555/gemini-pro-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Muzaqil555/gemini-pro-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![PyPI](https://img.shields.io/pypi/v/gemini-pro-mcp)](https://pypi.org/project/gemini-pro-mcp/)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-listed-8A2BE2)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Muzaqil555/gemini-pro-mcp)
+[![Glama score](https://glama.ai/mcp/servers/Muzaqil555/gemini-pro-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Muzaqil555/gemini-pro-mcp)
 [![Mentioned in Awesome Gemini CLI](https://awesome.re/mentioned-badge.svg)](https://github.com/Piebald-AI/awesome-gemini-cli)
-
-[![Claude asks Gemini to review a checkout change. A test reproduces the free-order bug and passes after the fix.](https://raw.githubusercontent.com/Muzaqil555/gemini-pro-mcp/main/docs/checkout-review.gif)](https://github.com/Muzaqil555/gemini-pro-mcp/releases/download/v0.1.7/checkout-review.mp4)
-
-<sub>Edited excerpts from a real Claude Code session. [Watch the 30-second MP4](https://github.com/Muzaqil555/gemini-pro-mcp/releases/download/v0.1.7/checkout-review.mp4)</sub>
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/muzaqil555/gemini-pro-mcp)
 
 ### Try it in your coding agent
 
 Send this in the chat of a coding agent that can run commands on your computer:
 
 > Install https://github.com/Muzaqil555/gemini-pro-mcp here.
-
-Or run one command. It finds Claude Code, Cursor, Codex, Antigravity, Gemini CLI, Claude Desktop and Windsurf, and adds the server to each:
-
-```bash
-uvx gemini-pro-mcp setup
-```
 
 In **Claude Code**, install the plugin by default. Run `claude plugin install gemini-pro --marketplace Muzaqil555/gemini-pro-mcp`. It registers the MCP server and includes the Gemini skill and six slash commands. For other clients or to verify an existing installation, follow the [agent installation instructions](INSTALL.md).
 
@@ -40,6 +34,10 @@ Which order breaks? Give me one regression test.
 ```
 
 **What to look for:** The new condition rejects a free order because zero is false in Python. A regression test should check that a price of zero is accepted. You can try this in an empty project.
+
+[![Claude asks Gemini to review a checkout change. A test reproduces the free-order bug and passes after the fix.](https://raw.githubusercontent.com/Muzaqil555/gemini-pro-mcp/main/docs/checkout-review.gif)](https://github.com/Muzaqil555/gemini-pro-mcp/releases/download/v0.1.7/checkout-review.mp4)
+
+[Watch the 30-second review (MP4)](https://github.com/Muzaqil555/gemini-pro-mcp/releases/download/v0.1.7/checkout-review.mp4) · Edited excerpts from a real Claude Code session.
 
 <details>
 <summary>Installation commands for all seven clients</summary>
@@ -79,14 +77,6 @@ Ask your agent things like:
 <p align="center"><img src="https://raw.githubusercontent.com/Muzaqil555/gemini-pro-mcp/main/docs/demo.svg" alt="Demo: doctor checks the setup, Claude asks Gemini for a code review on the AI Pro plan, then reads the Flow credits left" width="900"></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/Muzaqil555/gemini-pro-mcp/main/docs/demo.gif" alt="Demo: one sentence in Claude Code becomes a 2 minute video of a day in Baku, made in Google Flow on the AI Pro plan's credits" width="720"></p>
-
-## Does Google allow this?
-
-For the Gemini tools, yes. They run Google's own, unmodified Antigravity CLI in its headless mode. [Google's FAQ](https://antigravity.google/docs/faq/#can-i-use-antigravity-cli-headless-mode-from-another-harness-or-share-accounts) permits calling it as a tool or subagent from another agent (checked December 2026). This server never reads or reuses your Antigravity sign-in tokens.
-
-What Google doesn't allow is using the CLI as a raw model proxy, or sharing one plan between people, so don't use this server for either. Google decides how it enforces its terms, and at least one user has [reported a suspension](https://discuss.ai.google.dev/t/antigravity-suspended-on-google-ai-pro-after-agy-cli-usage-first-appeal-denied/217635) after calling the CLI from another tool.
-
-The browser tools (Flow, Notebooks, Gemini app, AI Mode) are different. They automate Google's websites, which may conflict with Google's terms. They are off until you turn them on.
 
 ## How it compares
 
@@ -218,16 +208,13 @@ Or pass it as an `env` entry in the client config. Restart the client afterwards
 
 | Tool | What it does |
 |---|---|
-| `gemini_ask` | Ask Gemini anything. Pass `paths` with local files, and the server sends their text with the prompt (up to 20 000 characters per file). Gemini opens larger files itself with Antigravity CLI 1.6.5. Pass `conversation_id` to continue a chat. |
+| `gemini_ask` | Ask Gemini anything. Pass `paths` with local files, and the server sends their text with the prompt (up to 20 000 characters per file). Pass `conversation_id` to continue a chat. |
 | `gemini_research` | Live web research with Google Search. The answer ends with source URLs. |
-| `gemini_code` | Give Gemini a coding task in one local folder. It edits the files; you review the diff. |
 | `gemini_models` | Lists the models your account can use, for example Gemini 4 Argon and Gemini 3.8 Flash. |
 
 Every request runs `agy --print` in **plan mode with the sandbox on**, so Gemini can read and search but cannot change your files or run commands. MCP tools from your own agy config are denied for these runs: they could act outside your computer, and headless agy can't ask you about them.
 
-`gemini_code` is the exception: it edits files in the one folder you name. In a test with Antigravity CLI 1.6.5, it changed a file in that folder, and a write outside the folder was denied. Version 1.5 can't edit files in headless mode, so run `agy update` first.
-
-**Slow answers?** The Antigravity CLI starts every MCP server in its own config before each request, even though these runs can't use them ([antigravity-cli#2355](https://github.com/google-antigravity/antigravity-cli/issues/2355)). With about 25 servers, a small edit took about two minutes. Remove the ones you don't need with `agy mcp remove <name>`.
+**Known limitation, Antigravity CLI 1.5.** Run headless, agy can't get approval to read or write files, and in tests it ignored allow rules for them. `gemini_ask` works around this by sending the files' text with the prompt. `gemini_code` can't: it stops after about half a minute with agy's explanation, and changes nothing. Until agy fixes this, use Jules (`jules_start`) for code changes.
 
 ### Media through the Gemini API
 
@@ -336,12 +323,17 @@ Claude ── MCP (stdio) ──> gemini-pro-mcp ──┬── agy --print (pl
 
 ## Roadmap
 
-- [ ] [Flow: download images, not only videos](https://github.com/Muzaqil555/gemini-pro-mcp/issues/2)
-- [ ] [Save Deep Research results as a Markdown report](https://github.com/Muzaqil555/gemini-pro-mcp/issues/3)
-- [ ] [Music generation with Lyria](https://github.com/Muzaqil555/gemini-pro-mcp/issues/1)
-- [ ] Flow: characters and smoother shot transitions
+- [x] Flow: generate, approve and download videos with plan credits
+- [x] Flow: videos of any length (`flow_make_video`)
+- [ ] Flow: images, characters, smoother shot transitions (extend instead of separate clips)
+- [ ] Music generation (Lyria)
+- [ ] Publish to PyPI (`uvx gemini-pro-mcp`)
+- [ ] Deep Research reports
+- [x] Animated demo (`docs/demo.svg`, built by `docs/make_demo.py` from real output)
+- [x] Video demo (`docs/demo.gif`, clips from a real `flow_make_video` run)
+- [x] One-command setup for Claude Code, Codex, Antigravity CLI and Gemini CLI
 
-The first three are good first issues. Ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Privacy and data
 
