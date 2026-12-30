@@ -41,7 +41,8 @@ SESSION_SETTINGS = json.dumps({"permissions": {"deny": ["mcp(*)", "command(*)"]}
 
 # agy's print mode also can't get approval to read a file. An allow rule should cover
 # that, but in tests with agy 1.5.14, reads under a matching read_file(...) allow rule
-# were still denied (see also google-antigravity/antigravity-cli#565). So the text of
+# were still denied (see also google-antigravity/antigravity-cli#565). agy 1.6.5 can read
+# them, but older versions are still in use and embedding is faster. So the text of
 # small files passed in `paths` goes into the prompt itself, and Gemini doesn't need to
 # open them. Larger files are only listed by path.
 EMBED_FILE_MAX_CHARS = 20_000
@@ -402,9 +403,9 @@ def register(mcp: MCPServer, settings: Settings) -> None:
 
         Good for a second opinion on code or a design, reviewing local files passed
         in `paths`, and long reasoning. The text of each file up to 20 000
-        characters goes into the prompt, so pass the files themselves; Gemini
-        can't open folders or larger files on its own when the Antigravity CLI
-        runs headless. Gemini runs read-only: it can search the web but cannot
+        characters goes into the prompt, so pass the files themselves. Larger files
+        are passed by path: Antigravity CLI 1.6.5 opens them itself, which is
+        slower, and version 1.5 can't. Gemini runs read-only: it can search the web but cannot
         change files or run commands. For web research with cited sources use
         gemini_research; to let Gemini edit a folder use gemini_code.
 
@@ -413,7 +414,7 @@ def register(mcp: MCPServer, settings: Settings) -> None:
             model: Model id from gemini_models (e.g. "gemini-3.8-flash-medium");
                 default is agy's (or GEMINI_PRO_AGY_MODEL).
             paths: Local files for Gemini to read; their text is sent with the
-                prompt (about 22 000 characters in all).
+                prompt (about 22 000 characters in all), the rest by path.
             conversation_id: Continue an earlier gemini_ask/gemini_research chat.
             effort: Reasoning effort: low, medium, high, xhigh or max.
 
@@ -489,10 +490,10 @@ def register(mcp: MCPServer, settings: Settings) -> None:
         local folder through the Antigravity agent on the user's Google AI Pro plan
         (no API cost). This changes files: tell the user, and review the result
         afterwards, e.g. with `git diff`. Gemini can't run terminal commands here,
-        so run the tests yourself afterwards. Antigravity CLI 1.5 can't get approval
-        for file access when it runs headless. Then this tool returns agy's
-        explanation within about a minute and changes nothing; use jules_start
-        instead.
+        so run the tests yourself afterwards. Writes outside the folder are denied.
+        Antigravity CLI 1.5 can't edit files when it runs headless: this tool then
+        returns agy's explanation and changes nothing. Ask the user to run
+        `agy update`, or use jules_start instead.
 
         Good for a well-defined change: fix a bug, add tests, refactor a module.
         For read-only questions use gemini_ask; for a task on a GitHub repo that
