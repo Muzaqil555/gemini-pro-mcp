@@ -25,7 +25,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/Muzaqil555/gemini-pro-mcp@d9123b618d0f0bfce7908d562c1384db01066364",
+        "git+https://github.com/Muzaqil555/gemini-pro-mcp@617f12d0d7b0bdaf32e69f0e791e2c5070652d9b",
         "gemini-pro-mcp"
       ]
     }
