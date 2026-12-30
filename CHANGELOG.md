@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.9
 
 - `gemini_code` edits files again with Antigravity CLI 1.6.5. Its description and the plugin skill no longer say it can't, and point users of version 1.5 to `agy update`. The same goes for `gemini_ask` with files over 20 000 characters.
 
