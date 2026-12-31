@@ -115,6 +115,8 @@ One MCP server, five ways into Google's AI:
 - For the **Gemini tools**: install the [Antigravity CLI](https://antigravity.google), run `agy` once and sign in with your Google AI Pro/Ultra account.
 - For the **media tools**: an API key from [Google AI Studio](https://aistudio.google.com/apikey) with billing enabled. See [Costs](#costs).
 
+> **Know the risk first.** Google's terms permit calling the Antigravity CLI from another agent, but in December 2026 several people reported that their Antigravity access was suspended after doing so. Read [what the terms say, the risk and the API-key alternative](https://github.com/Muzaqil555/gemini-pro-mcp/blob/main/docs/antigravity-from-other-agents.md) before you sign in.
+
 ### 2. Add it to your clients (one command)
 
 ```bash
