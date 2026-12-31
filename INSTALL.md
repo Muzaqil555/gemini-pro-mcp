@@ -20,10 +20,10 @@ If the chosen client already has a working `gemini-pro` connection, go straight 
 |---|---|
 | Gemini CLI | `uvx gemini-pro-mcp setup --client gemini` |
 | Antigravity | `uvx gemini-pro-mcp setup --client agy` |
-| Cursor | `uvx gemini-pro-mcp setup --client cursor` |
+| Cursor (now Grok Build) | `uvx gemini-pro-mcp setup --client cursor` |
 | Codex | `uvx gemini-pro-mcp setup --client codex` |
 | Claude Desktop | `uvx gemini-pro-mcp setup --client claude-desktop` |
-| Windsurf | `uvx gemini-pro-mcp setup --client windsurf` |
+| Windsurf (now Devin Desktop) | `uvx gemini-pro-mcp setup --client windsurf` |
 
 For another host with local stdio support, use its native MCP registration tool or configuration format. Set the executable to the resolved path of `uvx`, with the single argument `gemini-pro-mcp`. The [registry manifest](server.json) identifies the published package and transport. Hosted clients that accept only a remote HTTPS endpoint require a different deployment.
 
