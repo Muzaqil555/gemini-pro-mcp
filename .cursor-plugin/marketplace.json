@@ -1,0 +1,16 @@
+{
+  "name": "gemini-pro-mcp",
+  "owner": {
+    "name": "Muzaqil Hesenli"
+  },
+  "metadata": {
+    "description": "Gemini and Jules as tools for coding agents."
+  },
+  "plugins": [
+    {
+      "name": "gemini-pro",
+      "source": "plugins/gemini-pro",
+      "description": "Ask Gemini for a second opinion and sourced web research on your own Google AI plan."
+    }
+  ]
+}
