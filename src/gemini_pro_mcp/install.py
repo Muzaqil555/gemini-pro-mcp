@@ -331,6 +331,24 @@ def claude_desktop_config_path(home: Path, platform: str | None = None) -> Path:
     return base / "Claude" / "claude_desktop_config.json"
 
 
+def windsurf_config_path(home: Path, platform: str | None = None) -> Path:
+    """The MCP config of Windsurf, which became Devin Desktop in June 2026.
+
+    Devin still imports the old Windsurf file, so an existing one stays in use: with the
+    server in both files, it would be listed twice. A new Devin Desktop installation has
+    only its own folder.
+    """
+    legacy = home / ".codeium" / "windsurf"
+    if (platform or sys.platform) == "win32":
+        appdata = os.environ.get("APPDATA")
+        base = Path(appdata) if appdata and home == Path.home() else home / "AppData" / "Roaming"
+    else:
+        xdg = os.environ.get("XDG_CONFIG_HOME")
+        base = Path(xdg) if xdg and home == Path.home() else home / ".config"
+    folder = base / "devin" if not legacy.is_dir() and (base / "devin").is_dir() else legacy
+    return folder / "mcp_config.json"
+
+
 def run_commands(commands: list[list[str]], dry_run: bool) -> tuple[bool, str]:
     if dry_run:
         return True, "would run: " + " ; ".join(subprocess.list2cmdline(c) for c in commands)
@@ -451,9 +469,9 @@ def install_client(
             path, name=name, command=command, args=args, env=env, dry_run=dry_run
         )
     if client == "windsurf":
-        path = home / ".codeium" / "windsurf" / "mcp_config.json"
+        path = windsurf_config_path(home)
         if not (shutil.which("windsurf") or path.parent.is_dir()):
-            return None, "Windsurf not found"
+            return None, "Windsurf (Devin Desktop) not found"
         return _install_json_client(
             path, name=name, command=command, args=args, env=env, dry_run=dry_run
         )
@@ -465,9 +483,9 @@ LABELS = {
     "codex": "Codex",
     "agy": "Antigravity",
     "gemini": "Gemini CLI",
-    "cursor": "Cursor",
+    "cursor": "Cursor (Grok Build)",
     "claude-desktop": "Claude Desktop",
-    "windsurf": "Windsurf",
+    "windsurf": "Windsurf (Devin Desktop)",
 }
 
 

@@ -281,6 +281,20 @@ def test_setup_writes_cursor_claude_desktop_and_windsurf(monkeypatch, tmp_path):
     assert "gemini-pro" in windsurf_data["mcpServers"]
 
 
+@pytest.mark.parametrize(
+    ("platform", "folder"), [("win32", "AppData/Roaming/devin"), ("darwin", ".config/devin")]
+)
+def test_windsurf_config_follows_the_rename_to_devin_desktop(tmp_path, platform, folder):
+    legacy = tmp_path / ".codeium" / "windsurf"
+    assert install.windsurf_config_path(tmp_path, platform).parent == legacy
+    (tmp_path / folder).mkdir(parents=True)
+    path = install.windsurf_config_path(tmp_path, platform)
+    assert path == tmp_path / folder / "mcp_config.json"
+    # Devin imports the old file too: a second entry would list the server twice.
+    legacy.mkdir(parents=True)
+    assert install.windsurf_config_path(tmp_path, platform).parent == legacy
+
+
 def test_antigravity_without_cli_preserves_existing_desktop_servers(tmp_path, monkeypatch):
     monkeypatch.setattr(install.shutil, "which", lambda name: None)
     settings = dataclasses.replace(Settings.from_env(), agy_path=None)

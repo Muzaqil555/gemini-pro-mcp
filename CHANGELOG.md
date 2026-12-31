@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `setup` finds a new installation of Devin Desktop, as Windsurf is now called. It looked only for the old Windsurf folder, which Devin Desktop still reads but doesn't create. `setup` also shows the new names of Windsurf and Cursor (now Grok Build). The client ids stay `windsurf` and `cursor`.
+
 ## 0.1.10
 
 - `gemini_ask`, `gemini_research` and `gemini_code` start much faster if your Antigravity CLI has MCP servers configured. agy's print mode starts all of them before every request. With Antigravity CLI 1.6.6, requests now go through `agy acp` with a settings folder of their own (`~/.config/gemini-pro-mcp/agy-profile`), which has no MCP servers. On a computer with about 25 servers, a one-word answer took about 5 seconds; print mode had not answered after 65.
