@@ -25,7 +25,8 @@ If the video/flow tools are not available yet because the gemini-pro server is s
 connecting, tell the user it is starting up and ask them to try again shortly.
 
 If `flow_make_video` is missing, the browser tools are not enabled yet. Tell the user
-to run these once, sign in to Google in the window that opens, and restart Claude Code:
+to run these once, sign in to Google in the window that opens, and restart this app. In
+Cursor (Grok Build), use `--client cursor`:
 
     uvx gemini-pro-mcp setup --client claude --browser
     uvx --from "gemini-pro-mcp[flow]" gemini-pro-mcp flow-login

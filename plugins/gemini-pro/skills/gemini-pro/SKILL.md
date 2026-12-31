@@ -1,6 +1,6 @@
 ---
 name: gemini-pro
-description: How to use the gemini-pro MCP tools well, meaning the user's Google AI Pro plan reached from Claude Code. Use it when the user asks for Gemini's opinion, a second opinion or a cross-check, web research with sources, Deep Research, a task for Jules, a Gemini Notebook (NotebookLM) or an Audio Overview, or a video or image from Veo, Flow or Nano Banana. Also use it when you are about to call any gemini_*, jules_*, notebook_*, video_*, image_*, flow_* or google_* tool and are unsure which one fits.
+description: How to use the gemini-pro MCP tools well, meaning the user's Google AI Pro plan reached from a coding agent. Use it when the user asks for Gemini's opinion, a second opinion or a cross-check, web research with sources, Deep Research, a task for Jules, a Gemini Notebook (NotebookLM) or an Audio Overview, or a video or image from Veo, Flow or Nano Banana. Also use it when you are about to call any gemini_*, jules_*, notebook_*, video_*, image_*, flow_* or google_* tool and are unsure which one fits.
 ---
 
 # Using the Google AI Pro tools
@@ -14,7 +14,7 @@ which tool covers a benefit, call `google_pro_benefits` first.
 |---|---|---|
 | A second opinion on code, a diff, a design or local files | `gemini_ask` with `paths` | Plan limits, no API cost |
 | Current facts, releases, prices or docs, with sources | `gemini_research` | Plan limits |
-| A local change made by Gemini in one folder | `gemini_code` | Plan limits; **edits files**. Currently blocked by agy, see below. |
+| A local change made by Gemini in one folder | `gemini_code` | Plan limits; **edits files**. Needs a recent agy, see below. |
 | A GitHub task that ends in a branch or PR | `jules_sources`, then `jules_start` | Plan's Jules limits |
 | Answers grounded only in their documents | `notebook_create`, then `notebook_ask` | Plan limits |
 | A podcast, slides, mind map or quiz from documents | `notebook_studio` | Plan limits; takes minutes |

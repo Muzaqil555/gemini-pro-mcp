@@ -45,3 +45,18 @@ def test_extension_and_plugin_manifests_match_package():
     assert listed["name"] == plugin["name"]
     assert (ROOT / listed["source"]).resolve() == plugin_dir
     assert (plugin_dir / "README.md").is_file() and (plugin_dir / "LICENSE").is_file()
+
+
+def test_grok_build_plugin_starts_this_version():
+    plugin_dir = ROOT / "plugins" / "gemini-pro"
+    plugin = json.loads((plugin_dir / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    market = json.loads((ROOT / ".cursor-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    assert plugin["version"] == __version__
+    assert plugin["mcpServers"]["gemini-pro"] == {
+        "command": "uvx",
+        "args": ["--from", f"gemini-pro-mcp=={__version__}", "gemini-pro-mcp"],
+    }
+    assert (plugin_dir / plugin["logo"]).is_file()
+    listed = market["plugins"][0]
+    assert listed["name"] == plugin["name"]
+    assert (ROOT / listed["source"]).resolve() == plugin_dir

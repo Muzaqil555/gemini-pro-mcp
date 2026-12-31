@@ -1,5 +1,5 @@
 ---
-description: Compare Claude's view with Gemini's independent second opinion on a design, architecture or bug
+description: Compare your agent's view with Gemini's independent second opinion on a design, architecture or bug
 argument-hint: "<question or decision> [file paths]"
 ---
 

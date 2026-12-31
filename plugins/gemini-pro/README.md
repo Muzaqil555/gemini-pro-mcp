@@ -8,6 +8,8 @@ Use your Google AI Pro subscription from Claude Code. This plugin adds one local
 /plugin install gemini-pro --marketplace Muzaqil555/gemini-pro-mcp
 ```
 
+In Grok Build (formerly Cursor), run `uvx gemini-pro-mcp setup --client cursor` to add the MCP server. The repository also has a Grok Build plugin manifest, with the same skill and commands.
+
 ## What Claude can do with it
 
 - Ask Gemini for a second opinion on a file or a diff, on the plan's limits.

@@ -1,0 +1,31 @@
+{
+  "name": "gemini-pro",
+  "version": "0.1.10",
+  "description": "Ask Gemini for a second opinion on your code and for web research with sources, on your own Google AI plan. Also hands GitHub tasks to Jules. Needs Google's Antigravity CLI; no Gemini API key for these.",
+  "author": {
+    "name": "Muzaqil Hesenli"
+  },
+  "homepage": "https://github.com/Muzaqil555/gemini-pro-mcp",
+  "repository": "https://github.com/Muzaqil555/gemini-pro-mcp",
+  "license": "MIT",
+  "keywords": [
+    "gemini",
+    "code-review",
+    "second-opinion",
+    "web-research",
+    "antigravity",
+    "jules",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg",
+  "mcpServers": {
+    "gemini-pro": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "gemini-pro-mcp==0.1.10",
+        "gemini-pro-mcp"
+      ]
+    }
+  }
+}

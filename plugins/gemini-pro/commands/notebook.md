@@ -28,7 +28,8 @@ a minute or two. Ask them to run the command again shortly.
 
 If the server is up but has no notebook_* tools, the browser tools are not set up.
 The plugin's own server leaves them out. Tell the user to run these once, sign in to
-Google in the window that opens, and restart Claude Code:
+Google in the window that opens, and restart this app. In Cursor (Grok Build), use
+`--client cursor`:
 
     uvx gemini-pro-mcp setup --client claude --browser
     uvx --from "gemini-pro-mcp[flow]" gemini-pro-mcp flow-login
