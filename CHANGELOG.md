@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New guide: [Can you call Antigravity CLI from Claude Code, Codex or Cursor?](docs/antigravity-from-other-agents.md)
 - The repository is now also a plugin for Grok Build (formerly Cursor), with the same skill and commands as the Claude Code plugin.
 - The plugin's skill no longer says that agy blocks `gemini_code`.
 - `setup` finds a new installation of Devin Desktop, as Windsurf is now called. It looked only for the old Windsurf folder, which Devin Desktop still reads but doesn't create. `setup` also shows the new names of Windsurf and Cursor (now Grok Build). The client ids stay `windsurf` and `cursor`.
