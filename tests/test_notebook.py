@@ -127,3 +127,53 @@ async def test_ask_says_when_the_answer_is_cut_off(monkeypatch, tmp_path):
     text = (content.content if hasattr(content, "content") else content)[0].text
     assert text.startswith("The answer is long")
     assert "still being written" in text
+
+
+class Field:
+    def __init__(self, page, selector):
+        self.page, self.selector, self.first = page, selector, self
+
+    async def fill(self, text, timeout=None):
+        if self.selector != "input.title-input" or self.page.broken:
+            raise TimeoutError("Locator.fill: Timeout exceeded.")
+        self.page.title = text
+
+    async def press(self, key):
+        pass
+
+    async def input_value(self):
+        return self.page.title
+
+
+class Page:
+    def __init__(self, broken=False, states=()):
+        self.broken, self.states, self.title = broken, list(states), "Automatic title"
+
+    async def evaluate(self, script):
+        return self.states.pop(0) if len(self.states) > 1 else self.states[0]
+
+    def locator(self, selector):
+        return Field(self, selector)
+
+    async def wait_for_timeout(self, ms):
+        pass
+
+
+async def test_set_title_fills_the_title_field():
+    page = Page()
+    assert await notebook.set_title(page, "Mine")
+    assert page.title == "Mine"
+
+
+async def test_a_title_that_cannot_be_set_is_reported_not_raised():
+    assert not await notebook.set_title(Page(broken=True), "Mine")
+
+
+async def test_loaded_sources_waits_until_notebook_stops_loading():
+    page = Page(states=[{"loaded": 1, "loading": True}, {"loaded": 3, "loading": False}])
+    assert await notebook.loaded_sources(page) == 3
+
+
+async def test_loaded_sources_stops_waiting_at_the_limit():
+    page = Page(states=[{"loaded": 1, "loading": True}])
+    assert await notebook.loaded_sources(page, wait_seconds=4) == 1
