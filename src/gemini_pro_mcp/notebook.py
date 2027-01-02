@@ -58,8 +58,23 @@ LIST_JS = r"""() => [...document.querySelectorAll('a[href^="/notebook/"]')].map(
 ANSWER_JS = r"""() => {
   const selector = 'chat-message, .chat-message, [class*="message-content"]';
   const all = [...document.querySelectorAll(selector)];
-  const texts = all.map(e => e.innerText.trim()).filter(Boolean);
+  const texts = all.map(e => {
+    let text = e.innerText;
+    // The collapsed "Thoughts" row above an answer is not part of it.
+    for (const row of e.querySelectorAll('thinking-chain-view')) {
+      text = text.replace(row.innerText, '');
+    }
+    return text.trim();
+  }).filter(Boolean);
   return {count: texts.length, last: texts[texts.length - 1] || ''};
+}"""
+
+SOURCES_JS = r"""() => {
+  const rows = [...document.querySelectorAll('.single-source-container')];
+  return {
+    loaded: rows.filter(r => r.querySelector('input[type="checkbox"]')).length,
+    loading: [...document.querySelectorAll('[role="progressbar"]')].some(e => e.offsetParent),
+  };
 }"""
 
 STUDIO_JS = r"""() => {
@@ -82,6 +97,30 @@ def download_path(folder: Path, suggested: str):
     if name in ("", ".."):
         name = "notebook-download"
     return reserve_output(folder / name)
+
+
+async def set_title(page, title: str) -> bool:
+    """Renames the open notebook. The title field has no type attribute, and the page
+    also has a hidden emoji search that does."""
+    field = page.locator("input.title-input").first
+    try:
+        await field.fill(title, timeout=10_000)
+        await field.press("Enter")
+        await page.wait_for_timeout(1500)
+        return await field.input_value() == title
+    except Exception:  # the notebook itself exists, so this must not hide its id
+        return False
+
+
+async def loaded_sources(page, wait_seconds: int = 20) -> int:
+    """How many sources Notebook has read, once it stops loading. Only those can be
+    selected; a page it couldn't read has no checkbox."""
+    for _ in range(max(1, wait_seconds // 2)):
+        state = await page.evaluate(SOURCES_JS)
+        if not state["loading"]:
+            break
+        await page.wait_for_timeout(2000)
+    return state["loaded"]
 
 
 async def click_text(page, text: str, timeout: int = 10_000) -> None:
@@ -110,12 +149,15 @@ async def add_sources(page, paths: list[str], urls: list[str], text: str | None)
             await page.locator('button[aria-label="Add source"]').first.click()
             await page.wait_for_timeout(1500)
     if urls:
+        before = await loaded_sources(page)
         await click_text(page, "Websites")
         box = page.locator("textarea, input[type='url'], input[type='text']").last
         await box.fill("\n".join(urls))
         await click_text(page, "Insert")
         await page.wait_for_timeout(5000)
-        added.append(f"{len(urls)} link(s)")
+        loaded = max(0, min(len(urls), await loaded_sources(page) - before))
+        note = "" if loaded == len(urls) else f" of {len(urls)}; Notebook could not read the rest"
+        added.append(f"{loaded} link(s){note}")
         if text:
             await page.locator('button[aria-label="Add source"]').first.click()
             await page.wait_for_timeout(1500)
@@ -185,13 +227,12 @@ def register(mcp: MCPServer, settings: Settings) -> None:
                 await page.wait_for_timeout(5000)
                 added = await add_sources(page, paths, urls or [], text)
                 new_id = notebook_id(page.url)
-                if title:
-                    name = page.locator("input[type='text']").first
-                    await name.fill(title)
-                    await name.press("Enter")
+                note = ""
+                if title and not await set_title(page, title):
+                    note = "\nThe title could not be set; Notebook chose its own."
                 return (
                     f"Created notebook {new_id} with {', '.join(added) or 'no sources'}.\n"
-                    f"URL: {NOTEBOOK.format(id=new_id)}"
+                    f"URL: {NOTEBOOK.format(id=new_id)}{note}"
                 )
         except Exception as e:  # browser automation can fail in many ways
             return failure(e)

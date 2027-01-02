@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `notebook_create` works with a `title` again. Google changed the title field, so the call ended in a timeout after the notebook was made.
+- `notebook_create` and `notebook_add_sources` say when Notebook could not read a link. They used to report it as added.
+- `notebook_ask` no longer puts the page's "Thoughts" row in front of the answer.
 - New guide: [Can you call Antigravity CLI from Claude Code, Codex or Cursor?](docs/antigravity-from-other-agents.md)
 - The repository is now also a plugin for Grok Build (formerly Cursor), with the same skill and commands as the Claude Code plugin.
 - The plugin's skill no longer says that agy blocks `gemini_code`.
